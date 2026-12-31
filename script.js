@@ -72,7 +72,7 @@
           </ul>
           <h3>4. クレジット・免責事項</h3>
           <p>クレジット表記は不要です（「VELOURN by Vivit」等の記載は大歓迎です）。本フォントの使用により生じた損害・トラブルについて、制作者は一切の責任を負いません。</p>
-          <p class="legal-meta">最終更新日：2026年12月31日 / 制作者：Vivit</p>
+          <p class="legal-meta">最終更新日：2027年1月1日 / 制作者：Vivit</p>
         `
       },
       en: {
@@ -97,7 +97,7 @@
           </ul>
           <h3>4. Credit & Disclaimer</h3>
           <p>Credit is optional (though "VELOURN by Vivit" is always appreciated). The Creator assumes no liability for any damages or issues arising from use of the Font.</p>
-          <p class="legal-meta">Last updated: December 31, 2026 / Creator: Vivit</p>
+          <p class="legal-meta">Last updated: January 1, 2027 / Creator: Vivit</p>
         `
       }
     },
@@ -113,7 +113,7 @@
           <p>商品の購入・決済・領収書・ダウンロード管理は外部プラットフォーム（BOOTH / ピクシブ株式会社、および Gumroad）上で行われます。購入時に入力される情報は、各サービスのプライバシーポリシーに従って管理されます。</p>
           <h3>3. お問い合わせ情報</h3>
           <p>メール（vivit.music@gmail.com）やSNS経由でお問い合わせいただいた場合、いただいた連絡先・内容は回答および必要なサポート対応のみに利用し、法令に基づく場合を除き第三者へ提供しません。</p>
-          <p class="legal-meta">最終更新日：2026年12月31日 / 運営：Vivit</p>
+          <p class="legal-meta">最終更新日：2027年1月1日 / 運営：Vivit</p>
         `
       },
       en: {
@@ -126,7 +126,7 @@
           <p>Purchases, payments, receipts, and file downloads are handled by BOOTH (pixiv Inc.) and Gumroad under each platform's own privacy policy.</p>
           <h3>3. Inquiries</h3>
           <p>Information sent via email (vivit.music@gmail.com) or social media is used solely to respond to your inquiry and provide support, and is never shared with third parties except as required by law.</p>
-          <p class="legal-meta">Last updated: December 31, 2026 / Operator: Vivit</p>
+          <p class="legal-meta">Last updated: January 1, 2027 / Operator: Vivit</p>
         `
       }
     },
@@ -144,7 +144,7 @@
           </ul>
           <h3>ファイル破損・不具合があった場合</h3>
           <p>万が一ZIPファイルが破損している、またはダウンロードできない等の不具合がある場合は、<strong>vivit.music@gmail.com</strong> までご連絡ください。</p>
-          <p class="legal-meta">最終更新日：2026年12月31日 / 販売：Vivit</p>
+          <p class="legal-meta">最終更新日：2027年1月1日 / 販売：Vivit</p>
         `
       },
       en: {
@@ -160,7 +160,7 @@
           </ul>
           <h3>Corrupted or Missing Files</h3>
           <p>If your downloaded ZIP file is corrupted or inaccessible, please contact <strong>vivit.music@gmail.com</strong>.</p>
-          <p class="legal-meta">Last updated: December 31, 2026 / Seller: Vivit</p>
+          <p class="legal-meta">Last updated: January 1, 2027 / Seller: Vivit</p>
         `
       }
     },
@@ -182,7 +182,7 @@
             <tr><th>返品・返金・キャンセル</th><td>デジタル商品の性質上、購入後の返品・返金・キャンセルはお受けできません。</td></tr>
             <tr><th>動作環境</th><td>Windows / Mac（TrueType .ttf 形式に対応したソフトウェア）</td></tr>
           </table>
-          <p class="legal-meta">最終更新日：2026年12月31日</p>
+          <p class="legal-meta">最終更新日：2027年1月1日</p>
         `
       },
       en: {
@@ -202,7 +202,7 @@
             <tr><th>Returns / Refunds</th><td>No returns, refunds, or cancellations after purchase due to digital download nature</td></tr>
             <tr><th>Environment</th><td>Windows / Mac (software supporting TrueType .ttf fonts)</td></tr>
           </table>
-          <p class="legal-meta">Last updated: December 31, 2026</p>
+          <p class="legal-meta">Last updated: January 1, 2027</p>
         `
       }
     }
