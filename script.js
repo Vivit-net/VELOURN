@@ -241,3 +241,208 @@
     }
   });
 })();
+
+
+/* =========================================================
+   VELOURN 3D Background — Floating Golden Ink Ribbons & Dust
+   Zero external dependencies, smooth mouse parallax & scroll
+   ========================================================= */
+(() => {
+  const canvas = document.getElementById("bg3d");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w = 0, h = 0, dpr = 1;
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  let scrollY = 0;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  window.addEventListener("mousemove", (e) => {
+    tx = (e.clientX / Math.max(w, 1) - 0.5) * 2;
+    ty = (e.clientY / Math.max(h, 1) - 0.5) * 2;
+  }, { passive: true });
+
+  window.addEventListener("touchmove", (e) => {
+    if (!e.touches.length) return;
+    tx = (e.touches[0].clientX / Math.max(w, 1) - 0.5) * 1.4;
+    ty = (e.touches[0].clientY / Math.max(h, 1) - 0.5) * 1.4;
+  }, { passive: true });
+
+  window.addEventListener("scroll", () => {
+    scrollY = window.scrollY || 0;
+  }, { passive: true });
+
+  // Deterministic seeded RNG
+  let seed = 20270101;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+
+  // 5 flowing 3D calligraphic ink ribbons
+  const RIBBONS = [
+    { z: 320, yOff: -240, ampX: 480, ampY: 160, freq: 1.5, speed: 0.22, width: 18, color: [218, 186, 118], alpha: 0.26, phase: 0.0 },
+    { z: 540, yOff: 40,   ampX: 560, ampY: 210, freq: 1.9, speed: 0.17, width: 28, color: [52, 118, 98],  alpha: 0.24, phase: 1.7 },
+    { z: 420, yOff: 260,  ampX: 520, ampY: 180, freq: 1.3, speed: 0.20, width: 14, color: [236, 206, 142], alpha: 0.20, phase: 3.1 },
+    { z: 720, yOff: -120, ampX: 620, ampY: 240, freq: 2.2, speed: 0.13, width: 34, color: [42, 92, 82],   alpha: 0.22, phase: 4.5 },
+    { z: 260, yOff: 120,  ampX: 440, ampY: 135, freq: 1.7, speed: 0.26, width: 10, color: [246, 232, 196], alpha: 0.18, phase: 5.4 },
+  ];
+
+  // Floating golden dust & diamond facets
+  const PARTICLES = Array.from({ length: 68 }, () => ({
+    x: (rand() - 0.5) * 1800,
+    y: (rand() - 0.5) * 1400,
+    z: 140 + rand() * 820,
+    r: 1.2 + rand() * 3.4,
+    vy: 8 + rand() * 18,
+    drift: (rand() - 0.5) * 0.5,
+    diamond: rand() > 0.68,
+    rot: rand() * Math.PI * 2,
+    rotSpd: (rand() - 0.5) * 0.7,
+    hue: rand() > 0.35 ? [226, 196, 128] : [132, 194, 174],
+    alpha: 0.18 + rand() * 0.42,
+  }));
+
+  function project(x, y, z) {
+    const fov = 560;
+    const pz = z + 180;
+    if (pz <= 20) return null;
+    const s = fov / pz;
+    return {
+      x: w * 0.5 + (x - mx * 75) * s,
+      y: h * 0.5 + (y - my * 55) * s,
+      s,
+    };
+  }
+
+  function drawBgGradient(t) {
+    const gx = w * (0.28 + Math.sin(t * 0.11) * 0.08 + mx * 0.04);
+    const gy = h * (0.24 + Math.cos(t * 0.09) * 0.06 + my * 0.03);
+    const g1 = ctx.createRadialGradient(gx, gy, 20, gx, gy, Math.max(w, h) * 0.85);
+    g1.addColorStop(0, "#17342e");
+    g1.addColorStop(0.45, "#0b1816");
+    g1.addColorStop(1, "#060c0b");
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle antique gold candle glow in bottom-right
+    const gx2 = w * (0.82 - mx * 0.03);
+    const gy2 = h * (0.78 - my * 0.02);
+    const g2 = ctx.createRadialGradient(gx2, gy2, 10, gx2, gy2, Math.max(w, h) * 0.52);
+    g2.addColorStop(0, "rgba(182, 142, 68, 0.18)");
+    g2.addColorStop(1, "rgba(182, 142, 68, 0)");
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  function drawRibbon(r, t) {
+    const steps = 64;
+    const scrollShift = (scrollY * 0.18) % 600;
+    const left = [];
+    const right = [];
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps; // 0..1 across width
+      const a = u * Math.PI * 2 * r.freq + t * r.speed + r.phase;
+      const x = (u - 0.5) * 2.35 * r.ampX + Math.sin(a * 0.55) * 60;
+      const y = r.yOff + Math.sin(a) * r.ampY + Math.cos(a * 0.65) * 45 - scrollShift * 0.35 + (u - 0.5) * -220;
+      const z = r.z + Math.cos(a * 0.85 + r.phase) * 180;
+      const pt = project(x, y, z);
+      if (!pt) continue;
+      // Calligraphic swell along ribbon
+      const taper = Math.sin(u * Math.PI);
+      const swell = (0.35 + 0.65 * Math.abs(Math.sin(a * 0.7))) * taper;
+      const hw = r.width * pt.s * swell;
+      left.push([pt.x, pt.y - hw]);
+      right.push([pt.x, pt.y + hw]);
+    }
+    if (left.length < 4) return;
+
+    ctx.beginPath();
+    ctx.moveTo(left[0][0], left[0][1]);
+    for (let i = 1; i < left.length; i++) ctx.lineTo(left[i][0], left[i][1]);
+    for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]);
+    ctx.closePath();
+
+    const grad = ctx.createLinearGradient(left[0][0], left[0][1], left[left.length - 1][0], left[left.length - 1][1]);
+    const [cr, cg, cb] = r.color;
+    grad.addColorStop(0, `rgba(${cr},${cg},${cb},0)`);
+    grad.addColorStop(0.28, `rgba(${cr},${cg},${cb},${r.alpha})`);
+    grad.addColorStop(0.68, `rgba(${cr},${cg},${cb},${r.alpha * 1.15})`);
+    grad.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+    ctx.fillStyle = grad;
+    ctx.fill();
+  }
+
+  function drawParticles(t, dt) {
+    const scrollOffset = scrollY * 0.14;
+    for (const p of PARTICLES) {
+      if (!prefersReduced) {
+        p.y -= p.vy * dt;
+        p.x += Math.sin(t * 0.4 + p.rot) * p.drift;
+        p.rot += p.rotSpd * dt;
+        if (p.y < -760) p.y = 760;
+      }
+      const py = ((p.y - scrollOffset) % 1520 + 1520) % 1520 - 760;
+      const pt = project(p.x, py, p.z);
+      if (!pt) continue;
+      const sz = Math.max(0.8, p.r * pt.s * 1.45);
+      const twinkle = 0.72 + 0.28 * Math.sin(t * 1.8 + p.rot * 2.0);
+      const [cr, cg, cb] = p.hue;
+      ctx.fillStyle = `rgba(${cr},${cg},${cb},${(p.alpha * twinkle).toFixed(3)})`;
+
+      if (p.diamond && sz > 1.8) {
+        ctx.save();
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(p.rot);
+        ctx.beginPath();
+        ctx.moveTo(0, -sz * 1.6);
+        ctx.lineTo(sz * 0.9, 0);
+        ctx.lineTo(0, sz * 1.6);
+        ctx.lineTo(-sz * 0.9, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      } else {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, sz, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  let last = performance.now();
+  let elapsed = 0;
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    elapsed += dt;
+
+    mx += (tx - mx) * 0.05;
+    my += (ty - my) * 0.05;
+
+    drawBgGradient(elapsed);
+    // Depth sort far -> near
+    for (let i = RIBBONS.length - 1; i >= 0; i--) {
+      drawRibbon(RIBBONS[i], elapsed);
+    }
+    drawParticles(elapsed, dt);
+
+    if (!prefersReduced) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();

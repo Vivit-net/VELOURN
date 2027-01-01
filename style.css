@@ -255,3 +255,42 @@ body {
 @media (max-width: 860px) {
   .spec-strip { grid-template-columns: 1fr; }
 }
+
+/* Live 3D Calligraphic Ink Ribbon Background */
+#bg3d {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+.site-header, main, .site-footer {
+  position: relative;
+  z-index: 1;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+body {
+  background: #081110;
+}
+.info-card,
+.gallery-item,
+.specs-table-wrap,
+.faq-item,
+.creator-card {
+  background: rgba(13, 27, 24, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.lic-box.ok { background: rgba(24, 68, 48, 0.62); backdrop-filter: blur(12px); }
+.lic-box.warn { background: rgba(96, 76, 36, 0.44); backdrop-filter: blur(12px); }
+.lic-box.ng { background: rgba(92, 32, 28, 0.52); backdrop-filter: blur(12px); }
+.hero-pills span {
+  background: rgba(18, 34, 30, 0.68);
+  backdrop-filter: blur(10px);
+}
